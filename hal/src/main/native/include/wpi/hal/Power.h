@@ -84,14 +84,6 @@ void HAL_ResetUserCurrentFaults(int32_t* status);
 void HAL_SetBrownoutVoltages(double brownoutVoltage, double recoveryVoltage,
                              int32_t* status);
 
-/**
- * Get the current CPU temperature in degrees Celsius
- *
- * @param[out] status the error code, or 0 for success
- * @return current CPU temperature in degrees Celsius
- */
-double HAL_GetCPUTemp(int32_t* status);
-
 #ifdef __cplusplus
 }  // extern "C"
 #endif

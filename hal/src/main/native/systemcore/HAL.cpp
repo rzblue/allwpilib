@@ -63,6 +63,7 @@ void InitializeHAL() {
   InitializePWM();
   InitializeSerialPort();
   InitializeSmartIo();
+  InitializeSystem();
   InitializeThreads();
 }
 }  // namespace init

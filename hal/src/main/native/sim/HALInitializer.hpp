@@ -55,6 +55,7 @@ extern void InitializeREVPH();
 extern void InitializePWM();
 extern void InitializeSerialPort();
 extern void InitializeSimDevice();
+extern void InitializeSystem();
 extern void InitializeThreads();
 
 }  // namespace wpi::hal::init

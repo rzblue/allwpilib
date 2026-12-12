@@ -104,6 +104,7 @@ void InitializeHAL() {
   InitializePWM();
   InitializeSerialPort();
   InitializeSimDevice();
+  InitializeSystem();
   InitializeThreads();
 }
 }  // namespace wpi::hal::init

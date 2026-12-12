@@ -26,6 +26,9 @@ void SystemcoreData::ResetData() {
   brownoutVoltage.Reset(6.75);
   brownoutRecoveryVoltage.Reset(7.25);
   cpuTemp.Reset(45.0);
+  cpuUtilization.Reset(0.0);
+  ramAvailable.Reset(0);
+  rootStorageAvailable.Reset(0);
   teamNumber.Reset(0);
   m_serialNumber = "";
   m_comments = "";
@@ -81,6 +84,9 @@ DEFINE_CAPI(int32_t, UserFaults3V3, userFaults3V3)
 DEFINE_CAPI(double, BrownoutVoltage, brownoutVoltage)
 DEFINE_CAPI(double, BrownoutRecoveryVoltage, brownoutRecoveryVoltage)
 DEFINE_CAPI(double, CPUTemp, cpuTemp)
+DEFINE_CAPI(double, CPUUtilization, cpuUtilization)
+DEFINE_CAPI(int64_t, RamAvailable, ramAvailable)
+DEFINE_CAPI(int64_t, RootStorageAvailable, rootStorageAvailable)
 DEFINE_CAPI(int32_t, TeamNumber, teamNumber)
 
 int32_t HALSIM_RegisterSystemcoreSerialNumberCallback(
@@ -116,5 +122,8 @@ void HALSIM_RegisterSystemcoreAllCallbacks(HAL_NotifyCallback callback,
   REGISTER(brownoutVoltage);
   REGISTER(brownoutRecoveryVoltage);
   REGISTER(cpuTemp);
+  REGISTER(cpuUtilization);
+  REGISTER(ramAvailable);
+  REGISTER(rootStorageAvailable);
 }
 }  // extern "C"

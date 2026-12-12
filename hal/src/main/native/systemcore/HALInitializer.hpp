@@ -40,5 +40,6 @@ extern void InitializePower();
 extern void InitializePWM();
 extern void InitializeSerialPort();
 extern void InitializeSmartIo();
+extern void InitializeSystem();
 extern void InitializeThreads();
 }  // namespace wpi::hal::init

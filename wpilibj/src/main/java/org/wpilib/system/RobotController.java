@@ -14,6 +14,7 @@ import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.hardware.hal.HALUtil;
 import org.wpilib.hardware.hal.PowerJNI;
+import org.wpilib.hardware.hal.SystemJNI;
 import org.wpilib.hardware.hal.can.CANJNI;
 import org.wpilib.hardware.hal.can.CANStatus;
 import org.wpilib.units.measure.Current;
@@ -264,7 +265,7 @@ public final class RobotController {
    * @return current CPU temperature in degrees Celsius
    */
   public static double getCPUTemp() {
-    return PowerJNI.getCPUTemp();
+    return SystemJNI.getCPUTemp();
   }
 
   /**
@@ -273,7 +274,7 @@ public final class RobotController {
    * @return current CPU temperature in a measure.
    */
   public static Temperature getMeasureCPUTemp() {
-    return Celsius.of(PowerJNI.getCPUTemp());
+    return Celsius.of(SystemJNI.getCPUTemp());
   }
 
   /**

@@ -96,7 +96,4 @@ void HAL_SetBrownoutVoltages(double brownoutVoltage, double recoveryVoltage,
   }
   *status = HAL_SUCCESS;
 }
-double HAL_GetCPUTemp(int32_t* status) {
-  return SimSystemcoreData->cpuTemp;
-}
 }  // extern "C"

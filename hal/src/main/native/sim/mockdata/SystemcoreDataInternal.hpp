@@ -22,6 +22,9 @@ class SystemcoreData {
   HAL_SIMDATAVALUE_DEFINE_NAME(BrownoutVoltage)
   HAL_SIMDATAVALUE_DEFINE_NAME(BrownoutRecoveryVoltage)
   HAL_SIMDATAVALUE_DEFINE_NAME(CPUTemp)
+  HAL_SIMDATAVALUE_DEFINE_NAME(CPUUtilization)
+  HAL_SIMDATAVALUE_DEFINE_NAME(RamAvailable)
+  HAL_SIMDATAVALUE_DEFINE_NAME(RootStorageAvailable)
   HAL_SIMDATAVALUE_DEFINE_NAME(TeamNumber)
 
   HAL_SIMCALLBACKREGISTRY_DEFINE_NAME(SerialNumber)
@@ -40,6 +43,11 @@ class SystemcoreData {
   SimDataValue<double, HAL_MakeDouble, GetBrownoutRecoveryVoltageName>
       brownoutRecoveryVoltage{7.25};
   SimDataValue<double, HAL_MakeDouble, GetCPUTempName> cpuTemp{45.0};
+  SimDataValue<double, HAL_MakeDouble, GetCPUUtilizationName> cpuUtilization{
+      0.0};
+  SimDataValue<int64_t, HAL_MakeLong, GetRamAvailableName> ramAvailable{0};
+  SimDataValue<int64_t, HAL_MakeLong, GetRootStorageAvailableName>
+      rootStorageAvailable{0};
   SimDataValue<int32_t, HAL_MakeInt, GetTeamNumberName> teamNumber{0};
 
   int32_t RegisterSerialNumberCallback(HAL_SystemcoreStringCallback callback,

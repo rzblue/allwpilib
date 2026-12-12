@@ -10,6 +10,7 @@
 #include "wpi/hal/CAN.h"
 #include "wpi/hal/HAL.h"
 #include "wpi/hal/Power.h"
+#include "wpi/hal/System.h"
 #include "wpi/system/Errors.hpp"
 #include "wpi/util/string.hpp"
 

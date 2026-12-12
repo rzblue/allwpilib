@@ -79,6 +79,33 @@ public class SystemcoreDataJNI extends JNIWrapper {
 
   public static native void setCPUTemp(double cpuTemp);
 
+  public static native int registerCPUUtilizationCallback(
+      NotifyCallback callback, boolean initialNotify);
+
+  public static native void cancelCPUUtilizationCallback(int uid);
+
+  public static native double getCPUUtilization();
+
+  public static native void setCPUUtilization(double cpuUtilization);
+
+  public static native int registerRamAvailableCallback(
+      NotifyCallback callback, boolean initialNotify);
+
+  public static native void cancelRamAvailableCallback(int uid);
+
+  public static native long getRamAvailable();
+
+  public static native void setRamAvailable(long ramAvailable);
+
+  public static native int registerRootStorageAvailableCallback(
+      NotifyCallback callback, boolean initialNotify);
+
+  public static native void cancelRootStorageAvailableCallback(int uid);
+
+  public static native long getRootStorageAvailable();
+
+  public static native void setRootStorageAvailable(long rootStorageAvailable);
+
   public static native int registerTeamNumberCallback(
       NotifyCallback callback, boolean initialNotify);
 

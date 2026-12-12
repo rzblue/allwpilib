@@ -69,13 +69,6 @@ public class PowerJNI extends JNIWrapper {
    */
   public static native void setBrownoutVoltages(double brownoutVoltage, double recoveryVoltage);
 
-  /**
-   * Get the current CPU temperature in degrees Celsius.
-   *
-   * @return current CPU temperature in degrees Celsius
-   */
-  public static native double getCPUTemp();
-
   /** Utility class. */
   private PowerJNI() {}
 }

@@ -82,6 +82,24 @@ void HALSIM_CancelSystemcoreCPUTempCallback(int32_t uid);
 double HALSIM_GetSystemcoreCPUTemp(void);
 void HALSIM_SetSystemcoreCPUTemp(double cpuTemp);
 
+int32_t HALSIM_RegisterSystemcoreCPUUtilizationCallback(
+    HAL_NotifyCallback callback, void* param, HAL_Bool initialNotify);
+void HALSIM_CancelSystemcoreCPUUtilizationCallback(int32_t uid);
+double HALSIM_GetSystemcoreCPUUtilization(void);
+void HALSIM_SetSystemcoreCPUUtilization(double cpuUtilization);
+
+int32_t HALSIM_RegisterSystemcoreRamAvailableCallback(
+    HAL_NotifyCallback callback, void* param, HAL_Bool initialNotify);
+void HALSIM_CancelSystemcoreRamAvailableCallback(int32_t uid);
+int64_t HALSIM_GetSystemcoreRamAvailable(void);
+void HALSIM_SetSystemcoreRamAvailable(int64_t ramAvailable);
+
+int32_t HALSIM_RegisterSystemcoreRootStorageAvailableCallback(
+    HAL_NotifyCallback callback, void* param, HAL_Bool initialNotify);
+void HALSIM_CancelSystemcoreRootStorageAvailableCallback(int32_t uid);
+int64_t HALSIM_GetSystemcoreRootStorageAvailable(void);
+void HALSIM_SetSystemcoreRootStorageAvailable(int64_t rootStorageAvailable);
+
 void HALSIM_RegisterSystemcoreAllCallbacks(HAL_NotifyCallback callback,
                                            void* param, HAL_Bool initialNotify);
 #ifdef __cplusplus

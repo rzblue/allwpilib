@@ -118,17 +118,4 @@ void HAL_SetBrownoutVoltages(double brownoutVoltage, double recoveryVoltage,
   }
 }
 
-double HAL_GetCPUTemp(int32_t* status) {
-  initializePower(status);
-  double temperature = 0;
-  MRC_Status mrcStatus = MRC_Systemcore_GetCPUTemp(&temperature);
-  // Return without an error while waiting for the first reading.
-  if (mrcStatus != MRC_STATUS_SUCCESS && mrcStatus != MRC_STATUS_NO_VALUE) {
-    *status = HAL_INCOMPATIBLE_STATE;
-    return 0;
-  }
-  *status = HAL_SUCCESS;
-  return temperature;
-}
-
 }  // extern "C"
