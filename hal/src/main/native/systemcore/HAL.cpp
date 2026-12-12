@@ -191,8 +191,14 @@ int64_t HAL_GetMonotonicTime(void) {
 
 HAL_Bool HAL_GetSystemActive(int32_t* status) {
   wpi::hal::init::CheckInit();
-  *status = HAL_HANDLE_ERROR;
-  return false;
+  MRC_Bool systemActive = false;
+  MRC_Status mrcStatus = MRC_Systemcore_GetWatchdogActive(&systemActive);
+  if (mrcStatus != MRC_STATUS_SUCCESS) {
+    *status = HAL_INCOMPATIBLE_STATE;
+    return false;
+  }
+  *status = HAL_SUCCESS;
+  return systemActive;
 }
 
 HAL_Bool HAL_GetBrownedOut(int32_t* status) {
