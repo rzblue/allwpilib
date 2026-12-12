@@ -214,12 +214,14 @@ HAL_Bool HAL_GetBrownedOut(int32_t* status) {
 }
 
 int32_t HAL_GetCommsDisableCount(int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   wpi::hal::init::CheckInit();
   *status = HAL_HANDLE_ERROR;
   return 0;
 }
 
 HAL_Bool HAL_GetRSLState(int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   wpi::hal::init::CheckInit();
   *status = HAL_HANDLE_ERROR;
   return false;

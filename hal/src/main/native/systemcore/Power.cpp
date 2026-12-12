@@ -46,29 +46,34 @@ double HAL_GetUserVoltage3V3(int32_t* status) {
 
 double HAL_GetUserCurrent3V3(int32_t* status) {
   initializePower(status);
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   *status = HAL_HANDLE_ERROR;
   return 0;
 }
 
 HAL_Bool HAL_GetUserActive3V3(int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   initializePower(status);
   *status = HAL_HANDLE_ERROR;
   return 0;
 }
 
 int32_t HAL_GetUserCurrentFaults3V3(int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   initializePower(status);
   *status = HAL_HANDLE_ERROR;
   return 0;
 }
 
 void HAL_SetUserRailEnabled3V3(HAL_Bool enabled, int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   initializePower(status);
   *status = HAL_HANDLE_ERROR;
   return;
 }
 
 void HAL_ResetUserCurrentFaults(int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   initializePower(status);
   *status = HAL_HANDLE_ERROR;
   return;

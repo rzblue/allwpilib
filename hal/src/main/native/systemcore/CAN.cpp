@@ -664,6 +664,7 @@ void HAL_CAN_GetCANStatus(int32_t busId, float* percentBusUtilization,
                           uint32_t* busOffCount, uint32_t* txFullCount,
                           uint32_t* receiveErrorCount,
                           uint32_t* transmitErrorCount, int32_t* status) {
+  // TODO: HAL_SYSTEMCORE_SUPPORT
   *status = HAL_HANDLE_ERROR;
   return;
 }
