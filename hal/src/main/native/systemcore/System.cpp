@@ -5,6 +5,7 @@
 #include "wpi/hal/System.h"
 
 #include "HALInitializer.hpp"
+#include "MRCLib_Pending.h"
 #include "mrclib/Systemcore.h"
 #include "wpi/hal/Errors.h"
 
@@ -30,24 +31,42 @@ double HAL_GetCPUTemp(int32_t* status) {
 }
 
 double HAL_GetCPUUtilization(HAL_Status* status) {
-  // TODO: HAL_SYSTEMCORE_SUPPORT
   wpi::hal::init::CheckInit();
-  *status = HAL_HANDLE_ERROR;
-  return 0;
+  double utilization = 0;
+  MRC_Status mrcStatus = MRC_Systemcore_GetCPUUtilization(&utilization);
+  // Return without an error while waiting for the first reading.
+  if (mrcStatus != MRC_STATUS_SUCCESS && mrcStatus != MRC_STATUS_NO_VALUE) {
+    *status = HAL_INCOMPATIBLE_STATE;
+    return 0;
+  }
+  *status = HAL_SUCCESS;
+  return utilization;
 }
 
 int64_t HAL_GetRamAvailable(HAL_Status* status) {
-  // TODO: HAL_SYSTEMCORE_SUPPORT
   wpi::hal::init::CheckInit();
-  *status = HAL_HANDLE_ERROR;
-  return 0;
+  int64_t bytes = 0;
+  MRC_Status mrcStatus = MRC_Systemcore_GetRAMAvailable(&bytes);
+  // Return without an error while waiting for the first reading.
+  if (mrcStatus != MRC_STATUS_SUCCESS && mrcStatus != MRC_STATUS_NO_VALUE) {
+    *status = HAL_INCOMPATIBLE_STATE;
+    return 0;
+  }
+  *status = HAL_SUCCESS;
+  return bytes;
 }
 
 int64_t HAL_GetRootStorageAvailable(HAL_Status* status) {
-  // TODO: HAL_SYSTEMCORE_SUPPORT
   wpi::hal::init::CheckInit();
-  *status = HAL_HANDLE_ERROR;
-  return 0;
+  int64_t bytes = 0;
+  MRC_Status mrcStatus = MRC_Systemcore_GetStorageAvailable(&bytes);
+  // Return without an error while waiting for the first reading.
+  if (mrcStatus != MRC_STATUS_SUCCESS && mrcStatus != MRC_STATUS_NO_VALUE) {
+    *status = HAL_INCOMPATIBLE_STATE;
+    return 0;
+  }
+  *status = HAL_SUCCESS;
+  return bytes;
 }
 
 }  // extern "C"
