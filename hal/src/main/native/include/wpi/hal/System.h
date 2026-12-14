@@ -18,6 +18,21 @@
 extern "C" {
 #endif
 
+struct HAL_SystemFaults {
+  HAL_Bool brownout;
+  HAL_Bool io;
+  HAL_Bool rsl;
+  HAL_Bool usb;
+  HAL_Bool display;
+  HAL_Bool imu;
+  uint32_t brownoutActiveTime;
+  uint32_t ioActiveTime;
+  uint32_t rslActiveTime;
+  uint32_t usbActiveTime;
+  uint32_t displayActiveTime;
+  uint32_t imuActiveTime;
+};
+
 /**
  * Get the current CPU temperature in degrees Celsius
  *
@@ -50,6 +65,14 @@ int64_t HAL_GetRamAvailable(HAL_Status* status);
  * @return amount of storage available in bytes
  */
 int64_t HAL_GetRootStorageAvailable(HAL_Status* status);
+
+/**
+ * Get the current system fault status.
+ * 
+ * @param[out] faults the structure to fill with fault information
+ * @param[out] status the error code, or 0 for success
+ */
+void HAL_GetSystemFaults(struct HAL_SystemFaults* faults, HAL_Status* status);
 
 #ifdef __cplusplus
 }  // extern "C"
